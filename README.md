@@ -1,3 +1,5 @@
+# FlashCards
+
 ## Main idea
 
 A personal web app for learning Japanese vocabulary and kanji with flashcards.
@@ -33,8 +35,19 @@ These rows are never changed or deleted, so they can be used for statistics late
 
 ## Tech stack
 
-- Java + Spring Boot (Spring Security for login, Spring Data JPA for the database)
-- PostgreSQL
-- React frontend (built with Vite), talking to Spring Boot through a REST API
+- Java 25 + Spring Boot 4.2 (Spring Security for login, Spring Data JPA for the database)
+- PostgreSQL 18, run locally with Docker Compose
+- Flyway for database migrations
+- React + TypeScript frontend (built with Vite), talking to Spring Boot through a REST API
 - FSRS scheduling algorithm (java-fsrs library)
-- Maven
+- Maven (through the Maven wrapper, `mvnw`)
+
+## Running
+
+Requires JDK 25 and Docker.
+
+```sh
+docker compose up -d
+cd backend
+./mvnw spring-boot:run
+```
